@@ -15,6 +15,7 @@ export const ICONS = {
   alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z M12 10v5 M12 17.5v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   tiers: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4M11 6h9M4 12h4M11 12h6M4 18h4M11 18h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
@@ -67,3 +68,15 @@ export async function saveRank(who, day, tier) {
   if (!r.ok) throw new Error(String(r.status));
   return r.json();
 }
+
+export async function revealDay(who, day) {
+  const r = await fetch("/api/bonbons", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ who, day, reveal: true }),
+  });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+export const isRevealed = (data, who, day) => ((data.revealed || {})[who] || []).includes(day);

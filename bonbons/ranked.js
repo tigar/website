@@ -1,4 +1,4 @@
-import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData } from "/bonbons/common.js";
+import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData, isRevealed } from "/bonbons/common.js";
 
 const PEOPLE = ["a", "k"];
 const root = document.getElementById("app");
@@ -28,7 +28,24 @@ function footer() {
 
 const nameOf = (who) => (strings.people || {})[who];
 
+// Don't spoil a chocolate the viewer hasn't unlocked on their own form. If we
+// can't tell who is looking, only show what both people have already unlocked.
+function isSealed(day) {
+  const viewer = lastForm();
+  if (viewer) return !isRevealed(data, viewer, day.day);
+  return !PEOPLE.every((who) => isRevealed(data, who, day.day));
+}
+
+function sealedTile(day) {
+  const viewer = lastForm();
+  const kids = [h("span", { class: "tile__frame", html: ICONS.lock }), h("span", { class: "tile__name" }, DANDELION.day(day.day))];
+  return viewer
+    ? h("a", { class: "tile tile--sealed", href: `/bonbons/${viewer}/?day=${day.day}` }, kids)
+    : h("div", { class: "tile tile--sealed" }, kids);
+}
+
 function tile(day) {
+  if (isSealed(day)) return sealedTile(day);
   return h(
     "button",
     { class: "tile", type: "button", onclick: () => open(day) },

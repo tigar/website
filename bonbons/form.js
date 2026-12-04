@@ -1,4 +1,4 @@
-import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData, saveRank } from "/bonbons/common.js";
+import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData, saveRank, revealDay, isRevealed } from "/bonbons/common.js";
 
 const who = document.documentElement.dataset.who;
 try {
@@ -10,7 +10,7 @@ const root = document.getElementById("app");
 
 let strings = {};
 let data = null;
-let selected = null;
+let selected = Number(new URLSearchParams(location.search).get("day")) || null;
 let status = null; // null | "saved" | "error"
 let statusTimer = null;
 
@@ -43,6 +43,20 @@ function ribbon() {
 function card() {
   const day = data.days.find((d) => d.day === selected);
   if (!day) return h("p", { class: "empty" }, strings.nothingUnlocked);
+  if (!isRevealed(data, who, day.day)) {
+    return h(
+      "main",
+      { class: "card card--sealed" },
+      h("div", { class: "card__photo sealed__block", html: ICONS.lock }),
+      h("p", { class: "label" }, DANDELION.day(day.day)),
+      h(
+        "button",
+        { class: "sealed__btn", type: "button", onclick: () => reveal(day.day) },
+        strings.spoilerPrompt,
+        h("span", { class: "foot__icon", html: ICONS.arrow })
+      )
+    );
+  }
   const mine = myRanks()[day.day];
 
   return h(
@@ -133,6 +147,29 @@ function setStatus(s) {
   if (s === "saved") statusTimer = setTimeout(() => { status = null; render(); }, 1800);
 }
 
+// Once seen it can't be unseen, so the card opens straight away and stays open
+// for this visit even if saving the unlock fails.
+const revealedHere = new Set();
+
+async function reveal(day) {
+  revealedHere.add(day);
+  keepRevealed();
+  render();
+  try {
+    const res = await revealDay(who, day);
+    data.revealed[who] = res.revealed;
+    keepRevealed();
+  } catch {
+    /* stays open locally; the unlock is retried on the next tap or rating */
+  }
+}
+
+function keepRevealed() {
+  data.revealed = data.revealed || {};
+  const list = new Set([...(data.revealed[who] || []), ...revealedHere]);
+  data.revealed[who] = [...list];
+}
+
 // Saves run one at a time, in tap order, so quick taps can't land out of order.
 let saveQueue = Promise.resolve();
 let saveSeq = 0;
@@ -167,6 +204,7 @@ async function refresh() {
   } catch {
     if (!data) return;
   }
+  keepRevealed();
   if (!data.days.some((d) => d.day === selected)) {
     selected = data.today || (data.days.length ? data.days[data.days.length - 1].day : null);
     render({ keepScroll: false });

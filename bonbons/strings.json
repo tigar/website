@@ -8,5 +8,6 @@
   "linkToForm": "Rate Today's Chocolate",
   "unrankedLabel": "Needs rating",
   "saveError": "Did not save rating. Please try again.",
+  "spoilerPrompt": "Ready to rate? Spoilers ahead!",
   "nothingUnlocked": "Time traveler!"
 }

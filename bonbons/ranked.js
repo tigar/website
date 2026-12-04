@@ -28,12 +28,10 @@ function footer() {
 
 const nameOf = (who) => (strings.people || {})[who];
 
-// Today's chocolate isn't listed at all until the viewer has rated it; from the
-// next day on it shows up like any other (sealed if they still haven't unlocked it).
+// Today's chocolate isn't listed at all until one of us has rated it (we rate
+// together); from the next day on it shows up like any other.
 function hasRated(day) {
-  const viewer = lastForm();
-  const rated = (who) => Boolean((data.rankings[who] || {})[day]);
-  return viewer ? rated(viewer) : PEOPLE.every(rated);
+  return PEOPLE.some((who) => Boolean((data.rankings[who] || {})[day]));
 }
 
 function listedDays() {

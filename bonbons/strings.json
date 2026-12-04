@@ -10,5 +10,6 @@
   "unrankedLabel": "Needs rating",
   "saveError": "Did not save rating. Please try again.",
   "spoilerPrompt": "Ready to rate? Spoilers ahead!",
+  "spoilerWarning": "Spoilers for the advent calendar through Dec {day}",
   "nothingUnlocked": "Time traveler!"
 }

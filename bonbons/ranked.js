@@ -28,6 +28,18 @@ function footer() {
 
 const nameOf = (who) => (strings.people || {})[who];
 
+// Today's chocolate isn't listed at all until the viewer has rated it; from the
+// next day on it shows up like any other (sealed if they still haven't unlocked it).
+function hasRated(day) {
+  const viewer = lastForm();
+  const rated = (who) => Boolean((data.rankings[who] || {})[day]);
+  return viewer ? rated(viewer) : PEOPLE.every(rated);
+}
+
+function listedDays() {
+  return data.days.filter((d) => d.day !== data.today || hasRated(d.day));
+}
+
 // Don't spoil a chocolate the viewer hasn't unlocked on their own form. If we
 // can't tell who is looking, only show what both people have already unlocked.
 function isSealed(day) {
@@ -65,7 +77,8 @@ function row(tier, days, label) {
 
 function list(who) {
   const ranks = data.rankings[who] || {};
-  const unranked = data.days.filter((d) => !ranks[d.day]);
+  const days = listedDays();
+  const unranked = days.filter((d) => !ranks[d.day]);
   return h(
     "section",
     { class: "list" },
@@ -73,13 +86,60 @@ function list(who) {
     h(
       "div",
       { class: "board" },
-      TIERS.map((t) => row(t, data.days.filter((d) => ranks[d.day] === t)))
+      TIERS.map((t) => row(t, days.filter((d) => ranks[d.day] === t)))
     ),
     unranked.length ? h("div", { class: "board board--unranked" }, row(null, unranked, strings.unrankedLabel)) : null
   );
 }
 
+// The latest day this page would actually show to this viewer.
+function spoilsThrough() {
+  const shown = listedDays().filter((d) => !isSealed(d)).map((d) => d.day);
+  return shown.length ? Math.max(...shown) : null;
+}
+
+// The warning has to be dismissed once per "through" day on each device, so it
+// comes back whenever the list would show a newer chocolate than last time.
+let acknowledged = null;
+function acknowledgedThrough() {
+  try {
+    return Math.max(acknowledged || 0, Number(localStorage.getItem("bonbonsSpoilersOk")) || 0);
+  } catch {
+    return acknowledged || 0;
+  }
+}
+
+function acknowledge(day) {
+  acknowledged = day;
+  try {
+    localStorage.setItem("bonbonsSpoilersOk", String(day));
+  } catch {
+    /* private mode: remembered for this visit only */
+  }
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function warning(day) {
+  return h(
+    "section",
+    { class: "gate" },
+    h("div", { class: "gate__icon", html: ICONS.lock }),
+    h(
+      "button",
+      { class: "sealed__btn", type: "button", onclick: () => acknowledge(day) },
+      (strings.spoilerWarning || "").replace("{day}", day),
+      h("span", { class: "foot__icon", html: ICONS.arrow })
+    )
+  );
+}
+
 function render() {
+  const through = spoilsThrough();
+  if (through && through > acknowledgedThrough()) {
+    root.replaceChildren(warning(through));
+    return;
+  }
   const parts = [
     strings.rankedHeading ? h("h1", { class: "title page-title" }, strings.rankedHeading) : null,
     data.days.length ? PEOPLE.map(list) : h("p", { class: "empty" }, strings.nothingUnlocked),

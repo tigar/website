@@ -376,3 +376,9 @@ a.tile--sealed { cursor: pointer; }
 .tile--sealed .tile__frame { display: grid; place-items: center; background: #262b36; color: rgba(239, 238, 230, 0.35); }
 .tile--sealed .tile__frame svg { width: 24px; height: 24px; }
 .tile--sealed .tile__name { font-family: var(--sans); font-size: 9px; font-weight: 500; letter-spacing: 0.24em; }
+
+/* Tier list spoiler warning */
+.gate { min-height: 78dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 8px; }
+.gate__icon { width: 52px; height: 52px; color: rgba(239, 238, 230, 0.35); }
+.gate__icon svg { width: 100%; height: 100%; }
+.gate .sealed__btn { margin-top: 26px; text-wrap: balance; }

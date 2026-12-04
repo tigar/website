@@ -133,23 +133,32 @@ function setStatus(s) {
   if (s === "saved") statusTimer = setTimeout(() => { status = null; render(); }, 1800);
 }
 
+// Saves run one at a time, in tap order, so quick taps can't land out of order.
+let saveQueue = Promise.resolve();
+let saveSeq = 0;
+
 async function grade(day, tier) {
   const ranks = myRanks();
   const before = ranks[day];
   if (tier === null) delete ranks[day];
   else ranks[day] = tier;
-  setStatus(null);
+  // Optimistic: show the grade as saved straight away, and undo it only if the save fails.
+  const mine = ++saveSeq;
+  setStatus("saved");
   render();
+  const run = saveQueue.then(() => saveRank(who, day, tier));
+  saveQueue = run.catch(() => {});
   try {
-    const res = await saveRank(who, day, tier);
-    data.rankings[who] = res.ranks;
-    setStatus("saved");
+    const res = await run;
+    if (mine === saveSeq) data.rankings[who] = res.ranks;
   } catch {
+    if (mine !== saveSeq) return;
     if (before === undefined) delete ranks[day];
     else ranks[day] = before;
     setStatus("error");
+    render();
+    refresh();
   }
-  render();
 }
 
 async function refresh() {

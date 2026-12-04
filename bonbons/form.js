@@ -70,6 +70,7 @@ function card() {
       "section",
       { class: "grade" },
       strings.formHeading ? h("h2", { class: "label grade__heading" }, strings.formHeading) : null,
+      strings.formSubheading ? h("p", { class: "grade__sub" }, strings.formSubheading) : null,
       h(
         "div",
         { class: "tiers", role: "group" },

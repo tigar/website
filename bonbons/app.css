@@ -148,6 +148,8 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 }
 .grade { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
 .grade__heading { margin-bottom: 14px; }
+.grade__heading:has(+ .grade__sub) { margin-bottom: 6px; }
+.grade__sub { margin: 0 0 16px; font-style: italic; font-size: 17px; line-height: 1.3; color: var(--dim); }
 .tiers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .tier {
   aspect-ratio: 1;

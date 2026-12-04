@@ -1,0 +1,12 @@
+{
+  "people": { "a": "Adam", "k": "Kaitlin" },
+  "tabTitleForm": "Rate Today's Chocolate",
+  "tabTitleRanked": "Advent Calendar Tier List",
+  "formHeading": "Today's chocolate rating is...",
+  "rankedHeading": "Dandelion Advent Calendar 2026",
+  "linkToRanked": "Full Tier List",
+  "linkToForm": "Rate Today's Chocolate",
+  "unrankedLabel": "Needs rating",
+  "saveError": "Did not save rating. Please try again.",
+  "nothingUnlocked": "Time traveler!"
+}

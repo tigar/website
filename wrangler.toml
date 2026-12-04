@@ -1,0 +1,7 @@
+name = "adamtigar"
+pages_build_output_dir = "_site"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "BONBONS"
+id = "f6283c76416c47aaa73dbf1e0ed98e79"

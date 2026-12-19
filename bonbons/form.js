@@ -1,11 +1,7 @@
-import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData, saveRank, revealDay, isRevealed } from "/bonbons/common.js";
+import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData, saveRank, revealDay, isRevealed, rememberWho, whenLabel } from "/bonbons/common.js";
 
 const who = document.documentElement.dataset.who;
-try {
-  localStorage.setItem("bonbonsWho", who);
-} catch {
-  /* private mode: the tier list just won't link back */
-}
+rememberWho(who);
 const root = document.getElementById("app");
 
 let strings = {};
@@ -49,6 +45,7 @@ function card() {
       { class: "card card--sealed" },
       h("div", { class: "card__photo sealed__block", html: ICONS.lock }),
       h("p", { class: "label" }, DANDELION.day(day.day)),
+      h("p", { class: "label sealed__when" }, whenLabel(day, strings)),
       h(
         "button",
         { class: "sealed__btn", type: "button", onclick: () => reveal(day.day) },

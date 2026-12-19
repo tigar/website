@@ -1,7 +1,7 @@
 import DAYS from "../_data/bonbons.json";
 
 const TIERS = ["S", "A", "B", "C", "D", "F"];
-const WHO = ["a", "k"];
+const WHO = ["a", "k", "b", "s"];
 
 // Day N unlocks at 9am Pacific (PST, UTC-8) on December N, 2026.
 const unlockAt = (day) => Date.UTC(2026, 11, day, 17, 0, 0);
@@ -13,13 +13,17 @@ const json = (body, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
-// Days both of us had already opened before spoiler locks existed.
-const PRE_REVEALED = [1, 2, 3];
+// Days already opened before each person had spoiler locks: Adam and Kaitlin
+// through Dec 3, Brian and Sam (who joined later) through Dec 17.
+const through = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const PRE_REVEALED = { a: through(3), k: through(3), b: through(17), s: through(17) };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // A day is revealed for someone once they unlock it (or have rated it).
 async function readRevealed(env, who, ranks) {
   const stored = await env.BONBONS.get(`seen:${who}`, "json");
-  const days = new Set([...PRE_REVEALED, ...(Array.isArray(stored) ? stored : []), ...Object.keys(ranks).map(Number)]);
+  const days = new Set([...(PRE_REVEALED[who] || []), ...(Array.isArray(stored) ? stored : []), ...Object.keys(ranks).map(Number)]);
   return [...days].sort((x, y) => x - y);
 }
 
@@ -30,13 +34,16 @@ async function readRanks(env, who) {
 
 export async function onRequestGet({ env }) {
   const now = Date.now();
-  const days = DAYS.filter((d) => isUnlocked(d.day, now));
+  // age: whole days since the day unlocked (0 = today, 1 = yesterday, ...).
+  const days = DAYS.filter((d) => isUnlocked(d.day, now)).map((d) => ({ ...d, age: Math.floor((now - unlockAt(d.day)) / DAY_MS) }));
   const latest = days.length ? days[days.length - 1].day : null;
   // "Today" is the latest unlocked day, for the 24 hours after it unlocks.
   const today = latest && now < unlockAt(latest + 1) ? latest : null;
-  const [a, k] = await Promise.all(WHO.map((who) => readRanks(env, who)));
-  const [ra, rk] = await Promise.all([readRevealed(env, "a", a), readRevealed(env, "k", k)]);
-  return json({ total: DAYS.length, today, days, rankings: { a, k }, revealed: { a: ra, k: rk } });
+  const ranks = await Promise.all(WHO.map((who) => readRanks(env, who)));
+  const seen = await Promise.all(WHO.map((who, i) => readRevealed(env, who, ranks[i])));
+  const rankings = Object.fromEntries(WHO.map((who, i) => [who, ranks[i]]));
+  const revealed = Object.fromEntries(WHO.map((who, i) => [who, seen[i]]));
+  return json({ total: DAYS.length, today, days, rankings, revealed });
 }
 
 export async function onRequestPut({ request, env }) {

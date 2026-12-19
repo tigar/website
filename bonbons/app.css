@@ -382,3 +382,67 @@ a.tile--sealed { cursor: pointer; }
 .gate__icon { width: 52px; height: 52px; color: rgba(239, 238, 230, 0.35); }
 .gate__icon svg { width: 100%; height: 100%; }
 .gate .sealed__btn { margin-top: 26px; text-wrap: balance; }
+
+/* Relative date on locked screens */
+.sealed__when { margin-top: 8px; color: var(--dim); }
+.gate .sealed__when { margin-top: 18px; }
+
+/* Tier list: one person per tab */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 14px -12px 0;
+  padding: calc(4px + env(safe-area-inset-top)) 12px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  min-height: 48px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tab.is-on { color: var(--ink); border-bottom-color: var(--sage); }
+.tabs + .list { margin-top: 16px; }
+
+/* Everyone's grade in the pop-up */
+.grades { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.grades__one { justify-content: space-between; }
+
+/* "Who is this?" pop-up */
+.who {
+  width: min(340px, calc(100% - 32px));
+  padding: 26px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-raised);
+  color: var(--ink);
+}
+.who::backdrop { background: rgba(6, 10, 20, 0.72); }
+.who__prompt { margin: 0 0 18px; text-align: center; font-size: clamp(32px, 9vw, 40px); }
+.who__names { display: grid; gap: 10px; }
+.who__name {
+  min-height: 52px;
+  border: 1px solid var(--dim);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.who__name:active { background: var(--sage); border-color: var(--sage); color: var(--bg); }

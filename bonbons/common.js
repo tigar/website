@@ -1,4 +1,5 @@
 export const TIERS = ["S", "A", "B", "C", "D", "F"];
+export const PEOPLE = ["a", "k", "b", "s"];
 
 // Labels copied verbatim from dandelionchocolate.com/pages/daily-unveil.
 // Every other visible string comes from /bonbons/strings.json (written by Adam).
@@ -80,3 +81,28 @@ export async function revealDay(who, day) {
 }
 
 export const isRevealed = (data, who, day) => ((data.revealed || {})[who] || []).includes(day);
+
+// Who is using this phone: set by opening a form, or by answering the tier list's prompt.
+export function rememberedWho() {
+  try {
+    const who = localStorage.getItem("bonbonsWho");
+    return PEOPLE.includes(who) ? who : null;
+  } catch {
+    return null;
+  }
+}
+
+export function rememberWho(who) {
+  try {
+    localStorage.setItem("bonbonsWho", who);
+  } catch {
+    /* private mode: remembered for this visit only */
+  }
+}
+
+// "DEC 16", plus today / yesterday / two days ago when it's that recent.
+export function whenLabel(day, strings) {
+  const date = `${DANDELION.month} ${day.day}`;
+  const relative = (strings.relativeDays || [])[day.age];
+  return relative ? `${date} · ${relative}` : date;
+}

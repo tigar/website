@@ -1,35 +1,62 @@
-import { TIERS, DANDELION, ICONS, h, photo, loadStrings, loadData, isRevealed } from "/bonbons/common.js";
+import { TIERS, PEOPLE, DANDELION, ICONS, h, photo, loadStrings, loadData, isRevealed, rememberedWho, rememberWho, whenLabel } from "/bonbons/common.js";
 
-const PEOPLE = ["a", "k"];
 const root = document.getElementById("app");
 const sheet = document.getElementById("sheet");
 
 let strings = {};
 let data = null;
-
-function lastForm() {
-  try {
-    const who = localStorage.getItem("bonbonsWho");
-    return PEOPLE.includes(who) ? who : null;
-  } catch {
-    return null;
-  }
-}
-
-function footer() {
-  const who = lastForm();
-  if (!who || !strings.linkToForm) return null;
-  return h(
-    "footer",
-    { class: "foot" },
-    h("a", { class: "foot__link", href: `/bonbons/${who}/` }, strings.linkToForm, h("span", { class: "foot__icon", html: ICONS.arrow }))
-  );
-}
+let viewer = rememberedWho(); // who is using this phone
+let tab = viewer; // whose list is showing
 
 const nameOf = (who) => (strings.people || {})[who];
 
-// Today's chocolate isn't listed at all until one of us has rated it (we rate
-// together); from the next day on it shows up like any other.
+// We can't tell who's looking until they've opened their own form on this phone,
+// so ask once. Nothing is drawn behind the pop-up, and it can't be skipped:
+// what counts as a spoiler depends on the answer.
+function askWho() {
+  const dialog = h(
+    "dialog",
+    { class: "who" },
+    h("h2", { class: "title who__prompt" }, strings.whoPrompt),
+    h(
+      "div",
+      { class: "who__names" },
+      PEOPLE.map((who) =>
+        h(
+          "button",
+          {
+            class: "who__name",
+            type: "button",
+            onclick: () => {
+              rememberWho(who);
+              viewer = who;
+              tab = who;
+              dialog.close();
+              dialog.remove();
+              render();
+            },
+          },
+          nameOf(who)
+        )
+      )
+    )
+  );
+  dialog.addEventListener("cancel", (e) => e.preventDefault());
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+function footer() {
+  if (!strings.linkToForm) return null;
+  return h(
+    "footer",
+    { class: "foot" },
+    h("a", { class: "foot__link", href: `/bonbons/${viewer}/` }, strings.linkToForm, h("span", { class: "foot__icon", html: ICONS.arrow }))
+  );
+}
+
+// Today's chocolate isn't listed at all until someone has rated it; from the
+// next day on it shows up like any other.
 function hasRated(day) {
   return PEOPLE.some((who) => Boolean((data.rankings[who] || {})[day]));
 }
@@ -38,20 +65,16 @@ function listedDays() {
   return data.days.filter((d) => d.day !== data.today || hasRated(d.day));
 }
 
-// Don't spoil a chocolate the viewer hasn't unlocked on their own form. If we
-// can't tell who is looking, only show what both people have already unlocked.
-function isSealed(day) {
-  const viewer = lastForm();
-  if (viewer) return !isRevealed(data, viewer, day.day);
-  return !PEOPLE.every((who) => isRevealed(data, who, day.day));
-}
+// Don't spoil a chocolate the viewer hasn't unlocked on their own form.
+const isSealed = (day) => !isRevealed(data, viewer, day.day);
 
 function sealedTile(day) {
-  const viewer = lastForm();
-  const kids = [h("span", { class: "tile__frame", html: ICONS.lock }), h("span", { class: "tile__name" }, DANDELION.day(day.day))];
-  return viewer
-    ? h("a", { class: "tile tile--sealed", href: `/bonbons/${viewer}/?day=${day.day}` }, kids)
-    : h("div", { class: "tile tile--sealed" }, kids);
+  return h(
+    "a",
+    { class: "tile tile--sealed", href: `/bonbons/${viewer}/?day=${day.day}` },
+    h("span", { class: "tile__frame", html: ICONS.lock }),
+    h("span", { class: "tile__name" }, DANDELION.day(day.day))
+  );
 }
 
 function tile(day) {
@@ -73,14 +96,36 @@ function row(tier, days, label) {
   );
 }
 
+function tabs() {
+  return h(
+    "nav",
+    { class: "tabs", role: "tablist" },
+    PEOPLE.map((who) =>
+      h(
+        "button",
+        {
+          class: `tab${who === tab ? " is-on" : ""}`,
+          type: "button",
+          role: "tab",
+          "aria-selected": who === tab ? "true" : "false",
+          onclick: () => {
+            tab = who;
+            render();
+          },
+        },
+        nameOf(who)
+      )
+    )
+  );
+}
+
 function list(who) {
   const ranks = data.rankings[who] || {};
   const days = listedDays();
   const unranked = days.filter((d) => !ranks[d.day]);
   return h(
     "section",
-    { class: "list" },
-    h("h2", { class: "list__name" }, nameOf(who)),
+    { class: "list", role: "tabpanel" },
     h(
       "div",
       { class: "board" },
@@ -92,8 +137,8 @@ function list(who) {
 
 // The latest day this page would actually show to this viewer.
 function spoilsThrough() {
-  const shown = listedDays().filter((d) => !isSealed(d)).map((d) => d.day);
-  return shown.length ? Math.max(...shown) : null;
+  const shown = listedDays().filter((d) => !isSealed(d));
+  return shown.length ? shown.reduce((latest, d) => (d.day > latest.day ? d : latest)) : null;
 }
 
 // The warning has to be dismissed once per "through" day on each device, so it
@@ -123,27 +168,36 @@ function warning(day) {
     "section",
     { class: "gate" },
     h("div", { class: "gate__icon", html: ICONS.lock }),
+    h("p", { class: "label sealed__when" }, whenLabel(day, strings)),
     h(
       "button",
-      { class: "sealed__btn", type: "button", onclick: () => acknowledge(day) },
-      (strings.spoilerWarning || "").replace("{day}", day),
+      { class: "sealed__btn", type: "button", onclick: () => acknowledge(day.day) },
+      (strings.spoilerWarning || "").replace("{day}", day.day),
       h("span", { class: "foot__icon", html: ICONS.arrow })
     )
   );
 }
 
 function render() {
+  if (!data) return;
+  if (!viewer) {
+    root.replaceChildren();
+    if (!document.querySelector("dialog.who")) askWho();
+    return;
+  }
   const through = spoilsThrough();
-  if (through && through > acknowledgedThrough()) {
+  if (through && through.day > acknowledgedThrough()) {
     root.replaceChildren(warning(through));
     return;
   }
+  const scrollLeft = root.querySelector(".tabs")?.scrollLeft;
   const parts = [
     strings.rankedHeading ? h("h1", { class: "title page-title" }, strings.rankedHeading) : null,
-    data.days.length ? PEOPLE.map(list) : h("p", { class: "empty" }, strings.nothingUnlocked),
+    data.days.length ? [tabs(), list(tab)] : h("p", { class: "empty" }, strings.nothingUnlocked),
     footer(),
   ];
   root.replaceChildren(...parts.flat().filter(Boolean));
+  if (scrollLeft) root.querySelector(".tabs").scrollLeft = scrollLeft;
 }
 
 function open(day) {

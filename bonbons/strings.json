@@ -1,5 +1,5 @@
 {
-  "people": { "a": "Adam", "k": "Kaitlin" },
+  "people": { "a": "Adam", "k": "Kaitlin", "b": "Brian", "s": "Sam" },
   "tabTitleForm": "Rate Today's Chocolate",
   "tabTitleRanked": "Advent Calendar Tier List",
   "formHeading": "Today's chocolate rating is…",
@@ -11,5 +11,7 @@
   "saveError": "Did not save rating. Please try again.",
   "spoilerPrompt": "Ready to rate? Spoilers ahead!",
   "spoilerWarning": "Spoilers for the advent calendar through Dec {day}",
+  "whoPrompt": "Who is this?",
+  "relativeDays": ["Today", "Yesterday", "Two days ago"],
   "nothingUnlocked": "Time traveler!"
 }

@@ -5,3 +5,9 @@ compatibility_date = "2026-11-01"
 [[kv_namespaces]]
 binding = "BONBONS"
 id = "f6283c76416c47aaa73dbf1e0ed98e79"
+
+# Staging: deploys from any branch other than master (e.g. `staging`) are
+# Cloudflare "preview" deployments and keep their ratings in a separate store.
+[[env.preview.kv_namespaces]]
+binding = "BONBONS"
+id = "d3bf88f6f926485ea1a87ebfd415a35e"

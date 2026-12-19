@@ -446,3 +446,7 @@ a.tile--sealed { cursor: pointer; }
   cursor: pointer;
 }
 .who__name:active { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+
+/* Changing your own rating from the tier list pop-up */
+.sheet__edit { margin: -4px 0 20px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.sheet__edit .label { margin-bottom: 12px; color: var(--ink); }

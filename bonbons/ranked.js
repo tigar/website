@@ -1,4 +1,4 @@
-import { TIERS, PEOPLE, DANDELION, ICONS, h, photo, loadStrings, loadData, isRevealed, rememberedWho, rememberWho, whenLabel } from "/bonbons/common.js";
+import { TIERS, PEOPLE, DANDELION, ICONS, h, photo, loadStrings, loadData, saveRank, isRevealed, rememberedWho, rememberWho, whenLabel } from "/bonbons/common.js";
 
 const root = document.getElementById("app");
 const sheet = document.getElementById("sheet");
@@ -200,7 +200,96 @@ function render() {
   if (scrollLeft) root.querySelector(".tabs").scrollLeft = scrollLeft;
 }
 
+let openDay = null;
+let sheetStatus = null; // null | "saved" | "error"
+let sheetStatusTimer = null;
+
+function setSheetStatus(s) {
+  clearTimeout(sheetStatusTimer);
+  sheetStatus = s;
+  if (s === "saved") {
+    sheetStatusTimer = setTimeout(() => {
+      sheetStatus = null;
+      if (sheet.open) drawSheet();
+    }, 1800);
+  }
+}
+
+// Only the viewer's own rating can be changed here: the buttons always save as
+// whoever this phone is remembered as, never as the person whose tab is showing.
+function editor(day) {
+  const mine = (data.rankings[viewer] || {})[day.day];
+  return h(
+    "div",
+    { class: "sheet__edit" },
+    h("p", { class: "label" }, nameOf(viewer)),
+    h(
+      "div",
+      { class: "tiers", role: "group" },
+      TIERS.map((t) =>
+        h(
+          "button",
+          {
+            class: `tier${mine === t ? " is-on" : ""}`,
+            type: "button",
+            "data-tier": t,
+            "aria-pressed": mine === t ? "true" : "false",
+            onclick: () => regrade(day.day, mine === t ? null : t),
+          },
+          t
+        )
+      )
+    ),
+    h(
+      "div",
+      { class: `status${sheetStatus ? ` is-${sheetStatus}` : ""}`, "aria-live": "polite" },
+      sheetStatus === "saved" ? h("span", { class: "status__icon", html: ICONS.check }) : null,
+      sheetStatus === "error" ? h("span", { class: "status__icon", html: ICONS.alert }) : null,
+      sheetStatus === "error" ? strings.saveError : null
+    )
+  );
+}
+
+// Saves run one at a time, in tap order, and show as saved straight away.
+let saveQueue = Promise.resolve();
+let saveSeq = 0;
+
+async function regrade(day, tier) {
+  const who = viewer;
+  const ranks = data.rankings[who] || (data.rankings[who] = {});
+  const before = ranks[day];
+  if (tier === null) delete ranks[day];
+  else ranks[day] = tier;
+  const mine = ++saveSeq;
+  setSheetStatus("saved");
+  render();
+  drawSheet();
+  const run = saveQueue.then(() => saveRank(who, day, tier));
+  saveQueue = run.catch(() => {});
+  try {
+    const res = await run;
+    if (mine === saveSeq) data.rankings[who] = res.ranks;
+  } catch {
+    if (mine !== saveSeq) return;
+    if (before === undefined) delete ranks[day];
+    else ranks[day] = before;
+    setSheetStatus("error");
+    render();
+    if (sheet.open) drawSheet();
+  }
+}
+
 function open(day) {
+  openDay = day;
+  setSheetStatus(null);
+  drawSheet();
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
+
+function drawSheet() {
+  const day = openDay;
+  const top = sheet.scrollTop;
   sheet.replaceChildren(
     h("button", { class: "sheet__close", type: "button", html: ICONS.close, onclick: () => sheet.close() }),
     h(
@@ -224,6 +313,7 @@ function open(day) {
           );
         })
       ),
+      editor(day),
       h("h3", { class: "label" }, DANDELION.tastingNotes),
       h("p", { class: "prose" }, day.tasting_notes),
       day.product_url && day.button_copy
@@ -231,8 +321,7 @@ function open(day) {
         : null
     )
   );
-  sheet.showModal();
-  sheet.scrollTop = 0;
+  sheet.scrollTop = top;
 }
 
 sheet.addEventListener("click", (e) => {

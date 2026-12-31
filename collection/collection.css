@@ -1,67 +1,126 @@
-.tag-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5em;
-  margin: 1em 0;
-  padding: 0;
-  border: 0;
-}
-.tag-filter__tag {
-  padding: .25em .6em;
-  border: 1px solid var(--gray);
-  border-radius: .25em;
-  cursor: pointer;
-}
-.tag-filter__tag:has(:checked) {
-  background-color: var(--lightgray);
+.tmpl-collection {
+  max-width: 42em;
 }
 
-.games-scroll {
-  overflow-x: auto;
+/* Filters and sort: native selects behind compact pills */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5em;
+  margin: 1em 0;
 }
-.games {
-  border-collapse: collapse;
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5em;
+  padding: 0 .9em;
+  border: 1px solid var(--gray);
+  border-radius: 1.25em;
+  font-size: .9375em;
 }
-.games th,
-.games td {
-  padding: .5em 1em .5em 0;
-  border-bottom: 1px solid var(--lightgray);
-  text-align: left;
-  vertical-align: top;
+.pill__text::after {
+  content: "▾";
+  margin-left: .4em;
+  color: #767676;
 }
-.games tbody th {
-  min-width: 11em;
-  font-weight: 400;
+.pill select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px; /* keeps iOS from zooming in */
+  cursor: pointer;
 }
-.games button {
+.pill:focus-within,
+.sort__direction:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.pill--active {
+  border-color: var(--blue);
+  background-color: var(--blue);
+  color: var(--white);
+}
+.pill--active .pill__text::after {
+  color: inherit;
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+.sort__direction {
+  min-width: 2.5em;
+  min-height: 2.5em;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
   cursor: pointer;
 }
-.games button::after {
-  content: " ↕";
-  color: var(--gray);
+.pill--sort {
+  padding: 0;
+  border: 0;
 }
-.games [aria-sort="ascending"] button::after {
-  content: " ↑";
-  color: inherit;
+
+/* Games */
+.games {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.games [aria-sort="descending"] button::after {
-  content: " ↓";
-  color: inherit;
+.game {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25em 1em;
+  padding: .85em 0;
+  border-top: 1px dashed var(--lightgray);
 }
-.games__expansion {
+.game__title a {
+  font-size: 1.0625em;
+  font-weight: 700;
+}
+.game__title a:not(:hover) {
+  text-decoration: none;
+}
+.game__expansion {
+  color: #666;
   font-size: .875em;
 }
-.games__tag {
-  display: inline-block;
-  margin: .25em .25em 0 0;
-  padding: 0 .35em;
-  border: 1px solid var(--gray);
-  border-radius: .25em;
-  font-size: .75em;
+.game__rating {
+  font-size: 1.0625em;
+  font-weight: 700;
+}
+.game__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15em 1em;
+  color: #666;
+  font-size: .875em;
+  line-height: 1.5;
+}
+.detail svg {
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: .35em;
+  vertical-align: -.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.detail--duration,
+.detail--teachTime,
+.detail--mode {
+  display: none;
+}
+[data-show~="duration"] .detail--duration,
+[data-show~="teachTime"] .detail--teachTime,
+[data-show~="mode"] .detail--mode {
+  display: inline;
+  color: var(--darkgray);
 }

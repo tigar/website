@@ -76,6 +76,6 @@ function showStatus(status, text, failed) {
   status.classList.toggle("failed", failed);
 }
 
-const { name, teachTime, players, duration, mode } = strings.columns;
-document.getElementById("headings").append(...[name, teachTime, "Tags", players, duration, mode].map((text) => element("th", { scope: "col" }, text)));
+const { name, teachTime, tags: columnTags, players, duration, mode } = strings.columns;
+document.getElementById("headings").append(...[name, teachTime, columnTags, players, duration, mode].map((text) => element("th", { scope: "col" }, text)));
 document.getElementById("games").append(...games.map(gameRow));

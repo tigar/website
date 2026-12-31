@@ -1,0 +1,14 @@
+{
+  "intro": "",
+  "tagFilterLabel": "",
+  "columns": {
+    "name": "Board Game",
+    "mode": "Co-op vs competitive",
+    "players": "Player count",
+    "duration": "Duration",
+    "rating": "My own rating"
+  },
+  "modes": { "co-op": "Co-op", "competitive": "Competitive" },
+  "minutes": "",
+  "perPlayer": "per player"
+}

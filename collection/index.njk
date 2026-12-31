@@ -1,0 +1,49 @@
+---
+layout: layouts/about.njk
+title: Collection
+templateClass: tmpl-collection
+eleventyNavigation:
+  key: Collection
+  order: 3
+---
+<link rel="stylesheet" href="{{ '/collection/collection.css' | url }}">
+
+{% if strings.intro %}<p>{{ strings.intro }}</p>{% endif %}
+
+{% if gameTags.length %}
+<fieldset id="tag-filter" class="tag-filter">
+  {% if strings.tagFilterLabel %}<legend>{{ strings.tagFilterLabel }}</legend>{% endif %}
+  {% for tag in gameTags %}
+  <label class="tag-filter__tag"><input type="checkbox" value="{{ tag }}"> {{ tag }}</label>
+  {% endfor %}
+</fieldset>
+{% endif %}
+
+<div class="games-scroll">
+<table id="games" class="games">
+  <thead>
+    <tr>
+      {% for column, label in strings.columns %}
+      <th scope="col"{% if column == "name" %} aria-sort="ascending"{% endif %}{% if column == "rating" %} data-first-sort="descending"{% endif %}><button type="button">{{ label }}</button></th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for game in games %}
+    <tr data-tags="{{ game.tags | dump }}">
+      <th scope="row" data-sort="{{ game.sortName }}">
+        <a href="https://boardgamegeek.com/boardgame/{{ game.id }}">{{ game.name }}</a>
+        {% for expansion in game.expansions %}<div class="games__expansion">+ {{ expansion }}</div>{% endfor %}
+        {% for tag in game.tags %}<span class="games__tag">{{ tag }}</span>{% endfor %}
+      </th>
+      <td data-sort="{{ game.mode }}">{{ strings.modes[game.mode] }}</td>
+      <td data-sort="{{ game.players | join(',') }}">{{ game.players | join(", ") }}</td>
+      <td data-sort="{{ game.duration.sortValue }}">{{ game.duration.minutes }} {{ strings.minutes }} {% if game.duration.isPerPlayer %}{{ strings.perPlayer }}{% endif %}</td>
+      <td data-sort="{% if game.rating %}{{ game.rating.toFixed(2) }}{% endif %}">{{ game.rating }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<script type="module" src="{{ '/collection/table.js' | url }}"></script>

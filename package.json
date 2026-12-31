@@ -8,7 +8,8 @@
     "watch": "npx @11ty/eleventy --watch",
     "serve": "npx @11ty/eleventy --serve",
     "start": "npx @11ty/eleventy --serve",
-    "debug": "DEBUG=* npx @11ty/eleventy"
+    "debug": "DEBUG=* npx @11ty/eleventy",
+    "pull-collection": "node --env-file=.env scripts/pull-collection.js"
   },
   "repository": {
     "type": "git",
@@ -34,6 +35,7 @@
     "markdown-it-anchor": "^8.4.1"
   },
   "devDependencies": {
+    "fast-xml-parser": "^5.12.2",
     "wrangler": "^4.171.0"
   }
 }

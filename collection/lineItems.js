@@ -1,0 +1,50 @@
+// Combines what BGG knows (bgg.json) with what Adam enters (notes.json) into one line item
+// per board game, with its owned expansions folded in.
+const MODES = ["co-op", "competitive"];
+const DURATION_BASES = ["overall", "per player"];
+
+function oneOf(allowed, value, gameName) {
+  if (!allowed.includes(value)) throw new Error(`notes.json, ${gameName}: "${value}" should be one of: ${allowed.join(", ")}`);
+  return value;
+}
+
+const uniqueAscending = (numbers) => [...new Set(numbers)].sort((a, b) => a - b);
+const range = (min, max) => (min === max ? `${max}` : `${min}–${max}`);
+const withoutArticle = (name) => name.replace(/^(The|A|An) /, "");
+
+function durationOf(game, note, players) {
+  const { minutes, basis = "overall" } = note.duration || {};
+  const isPerPlayer = oneOf(DURATION_BASES, basis, game.name) === "per player";
+  const longest = minutes || game.maxMinutes;
+  return {
+    minutes: minutes ? `${minutes}` : range(game.minMinutes, game.maxMinutes),
+    isPerPlayer,
+    // Per-player times sort by a full table, so they compare fairly with overall times.
+    sortValue: isPerPlayer ? longest * Math.max(...players) : longest,
+  };
+}
+
+function toLineItem(game, expansions, note = {}) {
+  const everything = [game, ...expansions];
+  const players = uniqueAscending(everything.flatMap((item) => item.players));
+  return {
+    id: game.id,
+    name: game.name,
+    sortName: withoutArticle(game.name),
+    expansions: expansions.map(({ name }) => name.replace(`${game.name}: `, "")),
+    mode: oneOf(MODES, note.mode || (game.cooperative ? "co-op" : "competitive"), game.name),
+    players,
+    duration: durationOf(game, note, players),
+    rating: Math.max(...everything.map(({ rating }) => rating || 0)) || null,
+    tags: note.tags || [],
+  };
+}
+
+module.exports = function lineItems(owned, notes) {
+  const ownedIds = new Set(owned.map(({ id }) => id));
+  const isBaseGame = ({ expands }) => !expands.some((id) => ownedIds.has(id));
+  return owned
+    .filter(isBaseGame)
+    .map((game) => toLineItem(game, owned.filter(({ expands }) => expands.includes(game.id)), notes[game.id]))
+    .sort((a, b) => a.sortName.localeCompare(b.sortName));
+};

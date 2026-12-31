@@ -1,0 +1,67 @@
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin: 1em 0;
+  padding: 0;
+  border: 0;
+}
+.tag-filter__tag {
+  padding: .25em .6em;
+  border: 1px solid var(--gray);
+  border-radius: .25em;
+  cursor: pointer;
+}
+.tag-filter__tag:has(:checked) {
+  background-color: var(--lightgray);
+}
+
+.games-scroll {
+  overflow-x: auto;
+}
+.games {
+  border-collapse: collapse;
+}
+.games th,
+.games td {
+  padding: .5em 1em .5em 0;
+  border-bottom: 1px solid var(--lightgray);
+  text-align: left;
+  vertical-align: top;
+}
+.games tbody th {
+  min-width: 11em;
+  font-weight: 400;
+}
+.games button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.games button::after {
+  content: " ↕";
+  color: var(--gray);
+}
+.games [aria-sort="ascending"] button::after {
+  content: " ↑";
+  color: inherit;
+}
+.games [aria-sort="descending"] button::after {
+  content: " ↓";
+  color: inherit;
+}
+.games__expansion {
+  font-size: .875em;
+}
+.games__tag {
+  display: inline-block;
+  margin: .25em .25em 0 0;
+  padding: 0 .35em;
+  border: 1px solid var(--gray);
+  border-radius: .25em;
+  font-size: .75em;
+}

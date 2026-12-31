@@ -3,3 +3,26 @@ I wanted to try out 11ty and deploy with Netlify instead of Github pages. For no
 
 Theme adapted from [eleventy-base-blog](https://github.com/11ty/eleventy-base-blog).
 
+
+## Board game collection
+
+`/collection/` is built from two files:
+
+- `collection/bgg.json` comes from BoardGameGeek. `npm run pull-collection` replaces it.
+- `collection/notes.json` is edited by hand. The pull only adds blank entries for new games.
+
+An entry in `notes.json` can have any of these. Everything but `name` and `tags` is optional:
+
+```json
+"93": {
+  "name": "El Grande",
+  "tags": ["area majority", "auction"],
+  "duration": { "minutes": 30, "basis": "per player" },
+  "mode": "competitive"
+}
+```
+
+- `duration.basis` is `"overall"` (the default) or `"per player"`. Without `minutes`, the BGG time is used.
+- `mode` is `"co-op"` or `"competitive"`, and overrides what BGG says.
+
+The pull needs Node 20.6 or later and a `.env` file with `BGG_USERNAME` and `BGG_TOKEN`. Tokens come from [BGG's applications page](https://boardgamegeek.com/applications).

@@ -13,6 +13,8 @@ module.exports = function(eleventyConfig) {
   // Standalone bonbon tier-list pages (not templated; see .eleventyignore)
   eleventyConfig.addPassthroughCopy("bonbons");
   eleventyConfig.addPassthroughCopy("bonbons-ranked");
+  eleventyConfig.addPassthroughCopy("collection/table.js");
+  eleventyConfig.addPassthroughCopy("collection/collection.css");
 
   // Add plugins
   eleventyConfig.addPlugin(pluginRss);

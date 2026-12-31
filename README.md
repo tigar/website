@@ -18,12 +18,14 @@ An entry in `notes.json` can have any of these. Everything but `name` is optiona
   "name": "El Grande",
   "teachTime": "15-25",
   "tags": ["area majority", "auction"],
+  "players": [3, 4, 5],
   "duration": { "minutes": "20-30", "basis": "per player" },
   "mode": "competitive"
 }
 ```
 
 - `teachTime` is `"1 minute"`, `"< 5"`, `"< 15"`, `"15-25"` or `"25+"`.
+- `players` replaces the player counts BGG voters recommend.
 - `duration.basis` is `"overall"` (the default) or `"per player"`. `minutes` is a number such as `45` or a range such as `"30-45"`. Without it, the BGG time is used.
 - `mode` is `"co-op"` or `"competitive"`, and overrides what BGG says.
 

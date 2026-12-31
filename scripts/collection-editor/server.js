@@ -12,7 +12,7 @@ const STARTER_TAGS = ["auction", "trick taking", "area control", "area majority"
 const STATIC_FILES = {
   "/": ["index.html", "text/html"],
   "/editor.js": ["editor.js", "text/javascript"],
-  "/tagField.js": ["tagField.js", "text/javascript"],
+  "/chipField.js": ["chipField.js", "text/javascript"],
   "/element.js": ["element.js", "text/javascript"],
 };
 
@@ -34,7 +34,7 @@ function editorData() {
   };
 }
 
-function toNote(name, { teachTime, tags, minutes, basis, mode }) {
+function toNote(name, { teachTime, tags, players, minutes, basis, mode }) {
   const duration = {
     ...(minutes && { minutes }),
     ...(basis !== "overall" && { basis }),
@@ -43,6 +43,7 @@ function toNote(name, { teachTime, tags, minutes, basis, mode }) {
     name,
     teachTime,
     tags,
+    ...(players.length && { players }),
     ...(Object.keys(duration).length && { duration }),
     ...(mode && { mode }),
   };

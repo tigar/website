@@ -7,21 +7,21 @@
 <style>
   body { margin: 1rem; font: 16px system-ui, sans-serif; color: #333; }
   table { border-collapse: collapse; }
-  th, td { padding: .4em 1em .4em 0; border-bottom: 1px solid #e0e0e0; text-align: left; vertical-align: top; }
-  thead th { position: sticky; top: 0; background: #fff; }
-  tbody th { font-weight: 400; min-width: 12em; }
+  th, td { padding: .4em .75em .4em 0; border-bottom: 1px solid #e0e0e0; text-align: left; vertical-align: top; }
+  thead th { position: sticky; top: 0; z-index: 2; background: #fff; }
+  tbody th { font-weight: 400; min-width: 9em; }
   select, input { font: inherit; }
   input[name="minutes"] { width: 5.5em; }
-  .tags { position: relative; display: flex; flex-wrap: wrap; gap: .35em; width: 20em; padding: .3em; border: 1px solid #c0c0c0; border-radius: .4em; }
-  .tags input { flex: 1; min-width: 6em; border: 0; outline: 0; }
-  .tags:focus-within { border-color: #082840; }
+  .chips { position: relative; display: flex; flex-wrap: wrap; gap: .35em; width: 13em; padding: .3em; border: 1px solid #c0c0c0; border-radius: .4em; }
+  .chips input { flex: 1; width: 1.5em; min-width: 1.5em; border: 0; outline: 0; }
+  .chips:focus-within { border-color: #082840; }
   .chip { display: inline-flex; align-items: center; gap: .4em; padding: .15em .4em .15em .7em; border-radius: 1em; background: #e0e0e0; }
   .chip button { width: 1.2em; height: 1.2em; padding: 0; border: 0; border-radius: 50%; background: #999; color: #fff; font: inherit; line-height: 1; cursor: pointer; }
   .suggestions { position: absolute; z-index: 1; top: 100%; left: 0; min-width: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid #c0c0c0; border-radius: .4em; }
   .suggestions:empty { display: none; }
   .suggestions li { padding: .35em .7em; cursor: pointer; }
   .suggestions [aria-selected="true"] { background: #e0e0e0; }
-  .status { min-width: 1.5em; }
+  .status { margin-left: .4em; }
   .status.failed { color: #b00020; }
 </style>
 </head>

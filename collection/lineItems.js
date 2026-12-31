@@ -34,6 +34,13 @@ function durationOf(game, note, players) {
   };
 }
 
+function playersOf(everything, note, gameName) {
+  if (!note.players?.length) return uniqueAscending(everything.flatMap(({ players }) => players));
+  const invalid = note.players.find((count) => !(Number.isInteger(count) && count > 0));
+  if (invalid !== undefined) throw new Error(`notes.json, ${gameName}: player count "${invalid}" should be a whole number`);
+  return uniqueAscending(note.players);
+}
+
 function teachTimeOf(game, { teachTime }) {
   if (!teachTime) return null;
   return { label: oneOf(TEACH_TIMES, teachTime, game.name), sortValue: TEACH_TIMES.indexOf(teachTime) + 1 };
@@ -41,7 +48,7 @@ function teachTimeOf(game, { teachTime }) {
 
 function toLineItem(game, expansions, note = {}) {
   const everything = [game, ...expansions];
-  const players = uniqueAscending(everything.flatMap((item) => item.players));
+  const players = playersOf(everything, note, game.name);
   return {
     id: game.id,
     name: game.name,

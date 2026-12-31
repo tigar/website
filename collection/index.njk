@@ -39,6 +39,7 @@ eleventyNavigation:
       <td data-sort="{{ game.mode }}">{{ strings.modes[game.mode] }}</td>
       <td data-sort="{{ game.players | join(',') }}">{{ game.players | join(", ") }}</td>
       <td data-sort="{{ game.duration.sortValue }}">{{ game.duration.minutes }} {{ strings.minutes }} {% if game.duration.isPerPlayer %}{{ strings.perPlayer }}{% endif %}</td>
+      <td data-sort="{{ game.teachTime.sortValue }}">{{ game.teachTime.label }}</td>
       <td data-sort="{% if game.rating %}{{ game.rating.toFixed(2) }}{% endif %}">{{ game.rating }}</td>
     </tr>
     {% endfor %}

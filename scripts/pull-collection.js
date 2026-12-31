@@ -91,7 +91,7 @@ function addBlankNotes(games) {
   const notes = JSON.parse(fs.readFileSync(NOTES_FILE, "utf8"));
   const ownedIds = new Set(games.map(({ id }) => id));
   const isLineItem = ({ expands }) => !expands.some((id) => ownedIds.has(id));
-  for (const { id, name } of games.filter(isLineItem)) notes[id] ??= { name, tags: [] };
+  for (const { id, name } of games.filter(isLineItem)) notes[id] ??= { name, teachTime: "", tags: [] };
   writeJson(NOTES_FILE, notes);
 }
 

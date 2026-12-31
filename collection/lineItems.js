@@ -2,6 +2,7 @@
 // per board game, with its owned expansions folded in.
 const MODES = ["co-op", "competitive"];
 const DURATION_BASES = ["overall", "per player"];
+const TEACH_TIMES = ["1 minute", "< 5", "< 15", "15-25", "25+"]; // shortest to longest
 
 function oneOf(allowed, value, gameName) {
   if (!allowed.includes(value)) throw new Error(`notes.json, ${gameName}: "${value}" should be one of: ${allowed.join(", ")}`);
@@ -24,6 +25,11 @@ function durationOf(game, note, players) {
   };
 }
 
+function teachTimeOf(game, { teachTime }) {
+  if (!teachTime) return null;
+  return { label: oneOf(TEACH_TIMES, teachTime, game.name), sortValue: TEACH_TIMES.indexOf(teachTime) + 1 };
+}
+
 function toLineItem(game, expansions, note = {}) {
   const everything = [game, ...expansions];
   const players = uniqueAscending(everything.flatMap((item) => item.players));
@@ -35,6 +41,7 @@ function toLineItem(game, expansions, note = {}) {
     mode: oneOf(MODES, note.mode || (game.cooperative ? "co-op" : "competitive"), game.name),
     players,
     duration: durationOf(game, note, players),
+    teachTime: teachTimeOf(game, note),
     rating: Math.max(...everything.map(({ rating }) => rating || 0)) || null,
     tags: note.tags || [],
   };

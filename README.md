@@ -11,17 +11,19 @@ Theme adapted from [eleventy-base-blog](https://github.com/11ty/eleventy-base-bl
 - `collection/bgg.json` comes from BoardGameGeek. `npm run pull-collection` replaces it.
 - `collection/notes.json` is edited by hand. The pull only adds blank entries for new games.
 
-An entry in `notes.json` can have any of these. Everything but `name` and `tags` is optional:
+An entry in `notes.json` can have any of these. Everything but `name` is optional:
 
 ```json
 "93": {
   "name": "El Grande",
+  "teachTime": "15-25",
   "tags": ["area majority", "auction"],
   "duration": { "minutes": 30, "basis": "per player" },
   "mode": "competitive"
 }
 ```
 
+- `teachTime` is `"1 minute"`, `"< 5"`, `"< 15"`, `"15-25"` or `"25+"`.
 - `duration.basis` is `"overall"` (the default) or `"per player"`. Without `minutes`, the BGG time is used.
 - `mode` is `"co-op"` or `"competitive"`, and overrides what BGG says.
 

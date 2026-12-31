@@ -1,0 +1,16 @@
+{
+  "intro": "",
+  "columns": {
+    "name": "Board Game",
+    "players": "Player count",
+    "duration": "Duration",
+    "teachTime": "Rule minutes",
+    "mode": "Co-op vs competitive",
+    "tags": "Tags",
+    "rating": "My own rating"
+  },
+  "sort": "Sortable by",
+  "modes": { "co-op": "Co-op", "competitive": "Competitive" },
+  "minutes": "",
+  "perPlayer": "per player"
+}

@@ -1,0 +1,642 @@
+[
+  {
+    "id": "173346",
+    "name": "7 Wonders Duel",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "rating": 7
+  },
+  {
+    "id": "202976",
+    "name": "7 Wonders Duel: Pantheon",
+    "expands": [
+      "173346"
+    ],
+    "cooperative": false,
+    "players": [
+      2
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "rating": 10
+  },
+  {
+    "id": "283155",
+    "name": "Calico",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": 6
+  },
+  {
+    "id": "295947",
+    "name": "Cascadia",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": 7
+  },
+  {
+    "id": "198773",
+    "name": "Codenames: Pictures",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "rating": 8
+  },
+  {
+    "id": "39463",
+    "name": "Cosmic Encounter",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      4,
+      5
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "rating": 10
+  },
+  {
+    "id": "153971",
+    "name": "Cosmic Encounter: Cosmic Dominion",
+    "expands": [
+      "39463"
+    ],
+    "cooperative": false,
+    "players": [
+      4,
+      5
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "rating": 10
+  },
+  {
+    "id": "61001",
+    "name": "Cosmic Encounter: Cosmic Incursion",
+    "expands": [
+      "39463"
+    ],
+    "cooperative": false,
+    "players": [
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "rating": 10
+  },
+  {
+    "id": "521",
+    "name": "Crokinole",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "rating": 10
+  },
+  {
+    "id": "373600",
+    "name": "Cthulhu: Death May Die – Fear of the Unknown",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 90,
+    "maxMinutes": 90,
+    "rating": 7
+  },
+  {
+    "id": "380619",
+    "name": "Cyclades: Legendary Edition",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 90,
+    "rating": 8
+  },
+  {
+    "id": "334986",
+    "name": "Daybreak",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "rating": 7
+  },
+  {
+    "id": "156129",
+    "name": "Deception: Murder in Hong Kong",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "rating": 8
+  },
+  {
+    "id": "225694",
+    "name": "Decrypto",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 45,
+    "rating": 8
+  },
+  {
+    "id": "432456",
+    "name": "dnup",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 20,
+    "rating": 7
+  },
+  {
+    "id": "397598",
+    "name": "Dune: Imperium – Uprising",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "rating": 9
+  },
+  {
+    "id": "93",
+    "name": "El Grande",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "rating": 9
+  },
+  {
+    "id": "374024",
+    "name": "Fives",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 40,
+    "rating": 7
+  },
+  {
+    "id": "420087",
+    "name": "Flip 7",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "rating": 6
+  },
+  {
+    "id": "318084",
+    "name": "Furnace",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "rating": 7
+  },
+  {
+    "id": "220",
+    "name": "High Society",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 30,
+    "rating": 7
+  },
+  {
+    "id": "484019",
+    "name": "Hilt",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "rating": null
+  },
+  {
+    "id": "155821",
+    "name": "Inis",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 90,
+    "rating": 10
+  },
+  {
+    "id": "369258",
+    "name": "Isle of Skye: Big Box",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "rating": 8
+  },
+  {
+    "id": "254640",
+    "name": "Just One",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 60,
+    "rating": 7
+  },
+  {
+    "id": "356033",
+    "name": "Libertalia: Winds of Galecrest",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "rating": 8
+  },
+  {
+    "id": "194879",
+    "name": "Not Alone",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": 6
+  },
+  {
+    "id": "439685",
+    "name": "Pacts",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 20,
+    "rating": null
+  },
+  {
+    "id": "244521",
+    "name": "Quacks: Deluxe Edition",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "rating": 8
+  },
+  {
+    "id": "12",
+    "name": "Ra",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "rating": 9
+  },
+  {
+    "id": "453281",
+    "name": "Rattlesnake",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "rating": null
+  },
+  {
+    "id": "367220",
+    "name": "Sea Salt & Paper",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": 7
+  },
+  {
+    "id": "92415",
+    "name": "Skull",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 15,
+    "maxMinutes": 45,
+    "rating": 9
+  },
+  {
+    "id": "373106",
+    "name": "Sky Team",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      2
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "rating": 8
+  },
+  {
+    "id": "329839",
+    "name": "So Clover!",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "rating": 9
+  },
+  {
+    "id": "324856",
+    "name": "The Crew: Mission Deep Sea",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      3,
+      4,
+      5
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "rating": 9
+  },
+  {
+    "id": "221965",
+    "name": "The Fox in the Forest",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "rating": 8
+  },
+  {
+    "id": "411567",
+    "name": "The Gang",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "rating": 9
+  },
+  {
+    "id": "450539",
+    "name": "The Glasgow Train Robbery",
+    "expands": [],
+    "cooperative": true,
+    "players": [
+      2
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": null
+  },
+  {
+    "id": "319966",
+    "name": "The King Is Dead: Second Edition",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": 8
+  },
+  {
+    "id": "408547",
+    "name": "Things in Rings",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "rating": 7
+  },
+  {
+    "id": "274364",
+    "name": "Watergate",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "rating": 8
+  },
+  {
+    "id": "262543",
+    "name": "Wavelength",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "rating": 7
+  },
+  {
+    "id": "190082",
+    "name": "Whitehall Mystery",
+    "expands": [],
+    "cooperative": false,
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "rating": 7
+  }
+]

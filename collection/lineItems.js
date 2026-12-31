@@ -13,15 +13,24 @@ const uniqueAscending = (numbers) => [...new Set(numbers)].sort((a, b) => a - b)
 const range = (min, max) => (min === max ? `${max}` : `${min}–${max}`);
 const withoutArticle = (name) => name.replace(/^(The|A|An) /, "");
 
+// Accepts 45, "45" or "30-45".
+function parseMinutes(minutes, gameName) {
+  const [, min, max = min] = `${minutes}`.match(/^\s*(\d+)\s*(?:[-–]\s*(\d+)\s*)?$/) || [];
+  if (!(Number(min) > 0 && Number(min) <= Number(max))) {
+    throw new Error(`notes.json, ${gameName}: "${minutes}" should be minutes, such as 45 or 30-45`);
+  }
+  return [Number(min), Number(max)];
+}
+
 function durationOf(game, note, players) {
   const { minutes, basis = "overall" } = note.duration || {};
   const isPerPlayer = oneOf(DURATION_BASES, basis, game.name) === "per player";
-  const longest = minutes || game.maxMinutes;
+  const [min, max] = minutes ? parseMinutes(minutes, game.name) : [game.minMinutes, game.maxMinutes];
   return {
-    minutes: minutes ? `${minutes}` : range(game.minMinutes, game.maxMinutes),
+    minutes: range(min, max),
     isPerPlayer,
     // Per-player times sort by a full table, so they compare fairly with overall times.
-    sortValue: isPerPlayer ? longest * Math.max(...players) : longest,
+    sortValue: isPerPlayer ? max * Math.max(...players) : max,
   };
 }
 

@@ -12,6 +12,8 @@ const STARTER_TAGS = ["auction", "trick taking", "area control", "area majority"
 const STATIC_FILES = {
   "/": ["index.html", "text/html"],
   "/editor.js": ["editor.js", "text/javascript"],
+  "/tagField.js": ["tagField.js", "text/javascript"],
+  "/element.js": ["element.js", "text/javascript"],
 };
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -34,7 +36,7 @@ function editorData() {
 
 function toNote(name, { teachTime, tags, minutes, basis, mode }) {
   const duration = {
-    ...(minutes && { minutes: Number(minutes) }),
+    ...(minutes && { minutes }),
     ...(basis !== "overall" && { basis }),
   };
   return {
@@ -66,7 +68,7 @@ async function respond(request, response) {
   if (request.headers.host !== HOST) return send(403, "text/plain", "Forbidden"); // keeps other websites out
 
   const { method, url } = request;
-  const savedId = url.match(/^\/notes\/(\d+)$/)?.[1];
+  const savedId = url.match(/^\/games\/(\d+)\/note$/)?.[1];
   if (method === "GET" && STATIC_FILES[url]) {
     const [file, type] = STATIC_FILES[url];
     return send(200, type, fs.readFileSync(path.join(__dirname, file)));

@@ -1,4 +1,4 @@
-const lineItems = require("./lineItems.js");
+const { lineItems } = require("./lineItems.js");
 const owned = require("./bgg.json");
 const notes = require("./notes.json");
 const strings = require("./strings.json");

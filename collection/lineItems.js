@@ -47,11 +47,13 @@ function toLineItem(game, expansions, note = {}) {
   };
 }
 
-module.exports = function lineItems(owned, notes) {
+function lineItems(owned, notes) {
   const ownedIds = new Set(owned.map(({ id }) => id));
   const isBaseGame = ({ expands }) => !expands.some((id) => ownedIds.has(id));
   return owned
     .filter(isBaseGame)
     .map((game) => toLineItem(game, owned.filter(({ expands }) => expands.includes(game.id)), notes[game.id]))
     .sort((a, b) => a.sortName.localeCompare(b.sortName));
-};
+}
+
+module.exports = { lineItems, MODES, DURATION_BASES, TEACH_TIMES };

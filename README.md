@@ -9,7 +9,7 @@ Theme adapted from [eleventy-base-blog](https://github.com/11ty/eleventy-base-bl
 `/collection/` is built from two files:
 
 - `collection/bgg.json` comes from BoardGameGeek. `npm run pull-collection` replaces it.
-- `collection/notes.json` is edited by hand. The pull only adds blank entries for new games.
+- `collection/notes.json` is yours. `npm run edit-collection` opens an editor for it on your computer, which saves as you go. The pull only adds blank entries for new games.
 
 An entry in `notes.json` can have any of these. Everything but `name` is optional:
 

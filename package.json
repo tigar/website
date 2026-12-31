@@ -9,6 +9,7 @@
     "serve": "npx @11ty/eleventy --serve",
     "start": "npx @11ty/eleventy --serve",
     "debug": "DEBUG=* npx @11ty/eleventy",
+    "edit-collection": "node scripts/collection-editor/server.js --open",
     "pull-collection": "node --env-file=.env scripts/pull-collection.js"
   },
   "repository": {

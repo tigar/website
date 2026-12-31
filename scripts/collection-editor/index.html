@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection editor</title>
+<style>
+  body { margin: 1rem; font: 16px system-ui, sans-serif; color: #333; }
+  table { border-collapse: collapse; }
+  th, td { padding: .4em 1em .4em 0; border-bottom: 1px solid #e0e0e0; text-align: left; vertical-align: top; }
+  thead th { position: sticky; top: 0; background: #fff; }
+  tbody th { font-weight: 400; min-width: 12em; }
+  select, input { font: inherit; }
+  input[type="number"] { width: 5.5em; }
+  .tags label { display: inline-block; margin-right: .75em; white-space: nowrap; }
+  .status { min-width: 1.5em; }
+  .status.failed { color: #b00020; }
+</style>
+</head>
+<body>
+<form id="new-tag"><input name="tag" required placeholder="new tag" aria-label="New tag"> <button>Add tag</button></form>
+<table>
+  <thead><tr id="headings"></tr></thead>
+  <tbody id="games"></tbody>
+</table>
+<script type="module" src="/editor.js"></script>
+</body>
+</html>

@@ -1,207 +1,483 @@
 {
   "12": {
     "name": "Ra",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "auction"
+    ],
+    "duration": {
+      "minutes": "45-60"
+    }
   },
   "93": {
     "name": "El Grande",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "area majority"
+    ],
+    "players": [
+      4,
+      5
+    ],
+    "duration": {
+      "minutes": "60-120"
+    }
   },
   "220": {
     "name": "High Society",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "auction",
+      "card game"
+    ]
   },
   "521": {
     "name": "Crokinole",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "dexterity"
+    ],
+    "duration": {
+      "minutes": "45"
+    }
   },
   "39463": {
     "name": "Cosmic Encounter",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "negotiating"
+    ]
   },
   "92415": {
     "name": "Skull",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "lying"
+    ]
   },
   "155821": {
     "name": "Inis",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "15-25",
+    "tags": [
+      "area control",
+      "area majority",
+      "drafting"
+    ],
+    "players": [
+      3,
+      4
+    ]
   },
   "156129": {
     "name": "Deception: Murder in Hong Kong",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "lying",
+      "party"
+    ],
+    "players": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "duration": {
+      "minutes": "20-30"
+    }
   },
   "173346": {
     "name": "7 Wonders Duel",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "tableau building"
+    ]
   },
   "190082": {
     "name": "Whitehall Mystery",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [],
+    "duration": {
+      "minutes": "60-90"
+    }
   },
   "194879": {
     "name": "Not Alone",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "teams"
+    ],
+    "players": [
+      4,
+      5,
+      6
+    ],
+    "duration": {
+      "minutes": "45"
+    }
   },
   "198773": {
     "name": "Codenames: Pictures",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "teams",
+      "word play"
+    ],
+    "duration": {
+      "minutes": "10"
+    }
   },
   "221965": {
     "name": "The Fox in the Forest",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "trick taking",
+      "card game"
+    ]
   },
   "225694": {
     "name": "Decrypto",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "teams",
+      "word play"
+    ],
+    "players": [
+      4,
+      6,
+      8
+    ],
+    "duration": {
+      "minutes": "45"
+    }
   },
   "244521": {
     "name": "Quacks: Deluxe Edition",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "push-your-luck"
+    ],
+    "duration": {
+      "minutes": "60-75"
+    }
   },
   "254640": {
     "name": "Just One",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "1 minute",
+    "tags": [
+      "word play",
+      "party"
+    ],
+    "duration": {
+      "minutes": "20"
+    }
   },
   "262543": {
     "name": "Wavelength",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "1 minute",
+    "tags": [
+      "party"
+    ],
+    "duration": {
+      "minutes": "10"
+    }
   },
   "274364": {
     "name": "Watergate",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [],
+    "duration": {
+      "minutes": "30-60"
+    }
   },
   "283155": {
     "name": "Calico",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [],
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "duration": {
+      "minutes": "30-45"
+    }
   },
   "295947": {
     "name": "Cascadia",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "low interaction"
+    ],
+    "players": [
+      2,
+      3,
+      4
+    ]
   },
   "318084": {
     "name": "Furnace",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "auction",
+      "tableau building"
+    ],
+    "players": [
+      3,
+      4
+    ]
   },
   "319966": {
     "name": "The King Is Dead: Second Edition",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "area majority",
+      "teams",
+      "tactical"
+    ],
+    "duration": {
+      "minutes": "20-45"
+    }
   },
   "324856": {
     "name": "The Crew: Mission Deep Sea",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "trick taking",
+      "card game"
+    ]
   },
   "329839": {
     "name": "So Clover!",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "word play",
+      "party"
+    ],
+    "players": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "duration": {
+      "minutes": "30"
+    }
   },
   "334986": {
     "name": "Daybreak",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "tableau building"
+    ],
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "duration": {
+      "minutes": "60-90"
+    }
   },
   "356033": {
     "name": "Libertalia: Winds of Galecrest",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [],
+    "players": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "duration": {
+      "minutes": "60-75"
+    }
   },
   "367220": {
     "name": "Sea Salt & Paper",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "card game"
+    ],
+    "duration": {
+      "minutes": "15",
+      "basis": "per player"
+    }
   },
   "369258": {
     "name": "Isle of Skye: Big Box",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "auction",
+      "tile laying"
+    ],
+    "players": [
+      3,
+      4,
+      5
+    ]
   },
   "373106": {
     "name": "Sky Team",
-    "teachTime": "",
+    "teachTime": "< 5",
     "tags": []
   },
   "373600": {
     "name": "Cthulhu: Death May Die – Fear of the Unknown",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 15",
+    "tags": [
+      "dice"
+    ],
+    "players": [
+      1,
+      2,
+      3
+    ],
+    "duration": {
+      "minutes": "30",
+      "basis": "per player"
+    }
   },
   "374024": {
     "name": "Fives",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "trick taking",
+      "card game"
+    ],
+    "duration": {
+      "minutes": "30-45"
+    }
   },
   "380619": {
     "name": "Cyclades: Legendary Edition",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "25+",
+    "tags": [
+      "area control"
+    ],
+    "players": [
+      4,
+      5,
+      6
+    ],
+    "duration": {
+      "minutes": "120-150"
+    }
   },
   "397598": {
     "name": "Dune: Imperium – Uprising",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "25+",
+    "tags": [
+      "deck building",
+      "worker placement"
+    ],
+    "players": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "duration": {
+      "minutes": "120-150"
+    }
   },
   "408547": {
     "name": "Things in Rings",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "1 minute",
+    "tags": [
+      "party"
+    ],
+    "players": [
+      4,
+      5,
+      6
+    ],
+    "duration": {
+      "minutes": "20"
+    }
   },
   "411567": {
     "name": "The Gang",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "card game"
+    ],
+    "players": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "duration": {
+      "minutes": "30"
+    }
   },
   "420087": {
     "name": "Flip 7",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "1 minute",
+    "tags": [
+      "push-your-luck"
+    ],
+    "players": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
   },
   "432456": {
     "name": "dnup",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "card game"
+    ],
+    "duration": {
+      "minutes": "20"
+    }
   },
   "439685": {
     "name": "Pacts",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "area majority"
+    ],
+    "duration": {
+      "minutes": "20"
+    }
   },
   "450539": {
     "name": "The Glasgow Train Robbery",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "15-25",
+    "tags": [],
+    "duration": {
+      "minutes": "60-90"
+    }
   },
   "453281": {
     "name": "Rattlesnake",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "card game"
+    ],
+    "duration": {
+      "minutes": "20-30"
+    }
   },
   "484019": {
     "name": "Hilt",
-    "teachTime": "",
-    "tags": []
+    "teachTime": "< 5",
+    "tags": [
+      "auction",
+      "card game"
+    ],
+    "duration": {
+      "minutes": "30-60"
+    }
   }
 }

@@ -29,4 +29,24 @@ An entry in `notes.json` can have any of these. Everything but `name` is optiona
 - `duration.basis` is `"overall"` (the default) or `"per player"`. `minutes` is a number such as `45` or a range such as `"30-45"`. Without it, the BGG time is used.
 - `mode` is `"co-op"` or `"competitive"`, and overrides what BGG says.
 
-The pull needs Node 20.6 or later and a `.env` file with `BGG_USERNAME` and `BGG_TOKEN`. Tokens come from [BGG's applications page](https://boardgamegeek.com/applications).
+### Refreshing from BGG
+
+The "Update collection" GitHub Action runs every day. When your BGG collection has changed, it updates `bgg.json`, adds blank notes for new games, deploys to adamtigar.com and commits to `master`. Run `git pull` before editing so you have its changes.
+
+To run the pull by hand, put `BGG_USERNAME` and `BGG_TOKEN` in a `.env` file and use `npm run pull-collection` (Node 20.6 or later).
+
+To set up the action:
+
+1. Get a BGG token from [BGG's applications page](https://boardgamegeek.com/applications).
+2. Create a [Cloudflare API token](https://dash.cloudflare.com/profile/api-tokens) with one permission: Account, Cloudflare Pages, Edit.
+3. Save both, pasting each token when asked:
+   ```bash
+   gh secret set BGG_TOKEN
+   gh secret set CLOUDFLARE_API_TOKEN
+   ```
+4. Save your Cloudflare account ID, then your BGG username, which turns the action on:
+   ```bash
+   gh variable set CLOUDFLARE_ACCOUNT_ID
+   gh variable set BGG_USERNAME
+   ```
+5. Start the first run with `gh workflow run update-collection.yml`.
